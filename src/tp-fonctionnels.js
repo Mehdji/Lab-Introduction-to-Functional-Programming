@@ -3,17 +3,6 @@ NAOUI Mehdi
 B3 + L CNAM
 TP - Introduction au fonctionnel
 */
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
 /*
     Exercice 1 — Fonction pure vs impure
     Créer une fonction pure add(a: number, b: number): number
@@ -21,7 +10,7 @@ var __assign = (this && this.__assign) || function () {
     Observer la différence en exécutant plusieurs fois chaque fonction.
 */
 console.log("---Exercice 1 — Fonction pure vs impure----\n");
-var counter = 0;
+let counter = 0;
 function add(a, b) {
     return a + b;
 }
@@ -46,13 +35,13 @@ Astuce : utiliser le spread operator { ...student, grade: newGrade }.
 
 */
 console.log("---Exercice 2: immutabilité----\n");
-var student = {
+const student = {
     name: "Léo",
     grade: 14
 };
 console.log(student);
 function updateStudent(student, newGrade) {
-    var updateStudent = __assign(__assign({}, student), { grade: newGrade });
+    const updateStudent = { ...student, grade: newGrade };
     return updateStudent;
 }
 console.log(updateStudent(student, 16));
@@ -61,10 +50,10 @@ console.log(updateStudent(student, 16));
 
 */
 console.log("---Exercice 3 Appliquer plusieurs fois----\n");
-var double = function (x) { return x * 2; };
+const double = (x) => x * 2;
 //Avec for.
 function applyNTimes(f, n, x) {
-    for (var i = 0; i < n; i++) {
+    for (let i = 0; i < n; i++) {
         x = f(x);
     }
     return x;
@@ -89,16 +78,16 @@ Calculer leur somme.
 Ecrire une seule ligne utilisant filter, map, puis reduce.
 */
 console.log("---Partie 4 — map, filter, reduce----\n");
-var numbers = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 //Fonction qui initialise modulo pour retourner un booleen via un ternaire et détermine si pair/impair.
 //Pour filter.
-var evenFilter = function (x) { return x % 2 === 0 ? true : false; };
+const evenFilter = (x) => x % 2 === 0 ? true : false;
 //Fonction qui multiplie par 2.
 //Pour map.
-var multiplyPerTwo = function (x) { return x * 2; };
+const multiplyPerTwo = (x) => x * 2;
 //Fonction qui additionne deux valeurs données en argument.
 //Pour reduce.
-var addValues = function (a, b) { return a + b; };
+const addValues = (a, b) => a + b;
 console.log(numbers.filter(evenFilter).map(multiplyPerTwo).reduce(addValues, 0));
 /*
     Exercice 4.2 — Somme moyenne et produit
@@ -107,14 +96,54 @@ console.log(numbers.filter(evenFilter).map(multiplyPerTwo).reduce(addValues, 0))
     une fonction product qui multiplie tous les éléments.
 */
 function sum(list) {
-    return list.reduce(function (a, b) { return a + b; });
+    return list.reduce((a, b) => a + b);
 }
 function average(list) {
     return sum(list) / list.length;
 }
 function product(list) {
-    return list.reduce(function (a, b) { return a * b; });
+    return list.reduce((a, b) => a * b);
 }
 console.log(sum(numbers));
 console.log(average(numbers));
 console.log(product(numbers));
+/*--Partie 5 — Autres fonctions de liste--*/
+const users = [
+    { name: "Alice", age: 25 },
+    { name: "Bob", age: 15 },
+    { name: "Charlie", age: 30 },
+    { name: "Diana", age: 17 }
+];
+/*Exercice 5.1 — find*/
+/*Trouver le premier utilisateur majeur avec find.*/
+console.log("--Exercice 5.1 — find--\n");
+console.log("Trouver le premier utilisateur majeur avec find.");
+console.log(users.find((user) => user.age > 17));
+console.log("-Vérifier s’il y a au moins un mineur (some)");
+console.log(users.some((user) => user.age < 18));
+console.log("Vérifier si tous les utilisateurs ont plus de 10 ans (every)");
+console.log(users.every((user) => user.age > 10));
+/*--Exercice 5.3 — includes--*/
+console.log("--Exercice 5.3 — includes--");
+const users_list = users.map((users) => users.name);
+console.log("Inclus Eve?");
+console.log(users_list.includes("eve"));
+console.log("Inclus Alice?");
+console.log(users_list.includes("Alice"));
+/*-- 5.4 FlatMap: hobbies--*/
+console.log("-- 5.4 FlatMap: hobbies--\n");
+const usersWithHobbies = [
+    { name: "Alice", hobbies: ["climbing", "yoga"] },
+    { name: "Bob", hobbies: ["gaming"] },
+    { name: "Charlie", hobbies: ["reading", "hiking"] },
+];
+console.log(usersWithHobbies.flatMap((user) => user.hobbies));
+/*--Exercice 5.5 — sort et slice--*/
+console.log("--Exercice 5.5 — sort et slice--");
+console.log("Trier les utilisateurs par âge croissant, sans modifier la liste d’origine.");
+console.log("non trié:\n");
+console.log(users);
+console.log("trié:\n");
+users.sort((usr1, usr2) => usr1.age - usr2.age);
+console.log(users);
+console.log(users.slice(0, 2));
